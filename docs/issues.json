@@ -1,0 +1,263 @@
+[
+  {
+    "id": "CA-001",
+    "milestone": "v0.1",
+    "title": "Verify starter build",
+    "learning": "Cargo and compiler diagnostics",
+    "scope": "Build on macOS, format, resolve compiler errors, commit lockfile",
+    "acceptance": [
+      "All existing tests pass",
+      "CLI scan prints 10 symbols",
+      "CI passes on both OSes"
+    ]
+  },
+  {
+    "id": "CA-002",
+    "milestone": "v0.1",
+    "title": "Add kind-filtered symbol output",
+    "learning": "Enums and match",
+    "scope": "Filter declarations by kind in CLI",
+    "acceptance": [
+      "Invalid kinds rejected",
+      "JSON and text tests agree"
+    ]
+  },
+  {
+    "id": "CA-003",
+    "milestone": "v0.1",
+    "title": "Exercise scanner failure paths",
+    "learning": "Result, Option and filesystem traversal",
+    "scope": "Fixtures for invalid UTF-8, large files, excluded dirs and symlinks",
+    "acceptance": [
+      "No symlink traversal",
+      "skipped warnings preserved",
+      "failed explicit path nonzero"
+    ]
+  },
+  {
+    "id": "CA-004",
+    "milestone": "v0.1",
+    "title": "Harden namespace and position extraction",
+    "learning": "Tree lifetimes and byte offsets",
+    "scope": "Test mixed scopes, CRLF, Unicode and malformed source",
+    "acceptance": [
+      "Coordinates match byte spans",
+      "syntax errors visible"
+    ]
+  },
+  {
+    "id": "CA-005",
+    "milestone": "v0.2",
+    "title": "Design symbol identity",
+    "learning": "HashMap and equality",
+    "scope": "Define resolution domains and opaque IDs",
+    "acceptance": [
+      "Duplicate definitions represented",
+      "PHP case behavior tested"
+    ]
+  },
+  {
+    "id": "CA-006",
+    "milestone": "v0.2",
+    "title": "Resolve namespace imports",
+    "learning": "Lexical scope",
+    "scope": "Extract class/function aliases and resolve explicit names",
+    "acceptance": [
+      "Aliased and fully qualified references resolve",
+      "unresolved names retained"
+    ]
+  },
+  {
+    "id": "CA-007",
+    "milestone": "v0.2",
+    "title": "Extract inheritance and traits",
+    "learning": "Tree fields and semantic edges",
+    "scope": "Track extends, implements and trait uses",
+    "acceptance": [
+      "Edges include exact evidence spans and known targets"
+    ]
+  },
+  {
+    "id": "CA-008",
+    "milestone": "v0.2",
+    "title": "Resolve direct static references",
+    "learning": "Reference resolution",
+    "scope": "Handle explicit Foo::method and self/parent in supported contexts",
+    "acceptance": [
+      "Ambiguous and dynamic calls not assumed confirmed"
+    ]
+  },
+  {
+    "id": "CA-009",
+    "milestone": "v0.3",
+    "title": "Implement graph core",
+    "learning": "Adjacency lists or Petgraph",
+    "scope": "Represent typed edges and reverse adjacency",
+    "acceptance": [
+      "Stable IDs",
+      "duplicates and isolated nodes tested"
+    ]
+  },
+  {
+    "id": "CA-010",
+    "milestone": "v0.3",
+    "title": "Forward and reverse path queries",
+    "learning": "BFS/DFS and complexity",
+    "scope": "Return explanation paths with visited set and limits",
+    "acceptance": [
+      "Cycles terminate",
+      "results compared to oracle"
+    ]
+  },
+  {
+    "id": "CA-011",
+    "milestone": "v0.3",
+    "title": "Architecture rules and SCC",
+    "learning": "Strongly connected components",
+    "scope": "Detect cycles and forbidden dependencies",
+    "acceptance": [
+      "Known cycle and acyclic fixtures tested"
+    ]
+  },
+  {
+    "id": "CA-012",
+    "milestone": "v0.3",
+    "title": "Git-aware impact",
+    "learning": "Diff mapping",
+    "scope": "Map changed files/symbols to reverse graph reachability",
+    "acceptance": [
+      "Deletion and rename cases produce conservative reports"
+    ]
+  },
+  {
+    "id": "CA-013",
+    "milestone": "v0.4",
+    "title": "Establish benchmark harness",
+    "learning": "Measurement and profiling",
+    "scope": "Generate deterministic 100/1000/10000-file fixtures",
+    "acceptance": [
+      "Record version, hardware, timing, RSS and errors"
+    ]
+  },
+  {
+    "id": "CA-014",
+    "milestone": "v0.4",
+    "title": "Introduce embedded storage",
+    "learning": "Transactions",
+    "scope": "Persist file fingerprints, declarations and edges",
+    "acceptance": [
+      "Reopen produces same graph",
+      "rollback test"
+    ]
+  },
+  {
+    "id": "CA-015",
+    "milestone": "v0.4",
+    "title": "Incremental invalidation",
+    "learning": "Dependency invalidation",
+    "scope": "Retract changed/deleted facts and re-resolve affected links",
+    "acceptance": [
+      "Incremental equals clean rebuild across change sequence"
+    ]
+  },
+  {
+    "id": "CA-016",
+    "milestone": "v0.4",
+    "title": "File watcher and parallel parsing",
+    "learning": "Concurrency",
+    "scope": "Watch changes and evaluate Rayon against sequential baseline",
+    "acceptance": [
+      "Overflow rescan",
+      "deterministic output",
+      "benchmark comparison"
+    ]
+  },
+  {
+    "id": "CA-017",
+    "milestone": "v0.5",
+    "title": "VS Code extension skeleton",
+    "learning": "Extension lifecycle",
+    "scope": "Invoke CLI locally in trusted workspace",
+    "acceptance": [
+      "Installable extension and clear startup errors"
+    ]
+  },
+  {
+    "id": "CA-018",
+    "milestone": "v0.5",
+    "title": "Source navigation protocol",
+    "learning": "LSP positions",
+    "scope": "Expose query endpoints and convert byte positions",
+    "acceptance": [
+      "Unicode navigation test",
+      "bounded requests"
+    ]
+  },
+  {
+    "id": "CA-019",
+    "milestone": "v0.5",
+    "title": "Dependency explorer",
+    "learning": "Graph UI",
+    "scope": "Show paths and confidence; open source",
+    "acceptance": [
+      "User can navigate each edge to evidence"
+    ]
+  },
+  {
+    "id": "CA-020",
+    "milestone": "v0.5",
+    "title": "User feedback and scale UX",
+    "learning": "Developer tooling ergonomics",
+    "scope": "Test public synthetic repos and collect feedback",
+    "acceptance": [
+      "Document three usage scenarios",
+      "prioritize problems"
+    ]
+  },
+  {
+    "id": "CA-021",
+    "milestone": "v1.0",
+    "title": "Laravel adapter prototype",
+    "learning": "Framework-aware analysis",
+    "scope": "Resolve a small explicit route/controller pattern without PHP execution",
+    "acceptance": [
+      "Supported pattern test",
+      "dynamic routes unresolved"
+    ]
+  },
+  {
+    "id": "CA-022",
+    "milestone": "v1.0",
+    "title": "Bounded read-only MCP",
+    "learning": "Tool protocol and trust boundaries",
+    "scope": "Expose symbol and dependency queries to agents",
+    "acceptance": [
+      "No edit or execution",
+      "enforced path and result limits"
+    ]
+  },
+  {
+    "id": "CA-023",
+    "milestone": "v1.0",
+    "title": "Security and docs review",
+    "learning": "Threat modeling",
+    "scope": "Audit input boundaries, dependency versions, setup and examples",
+    "acceptance": [
+      "No proprietary fixtures",
+      "documented limitations",
+      "CI green"
+    ]
+  },
+  {
+    "id": "CA-024",
+    "milestone": "v1.0",
+    "title": "Portfolio release",
+    "learning": "Technical storytelling",
+    "scope": "Record demo, write ADR retrospective and tag verified version",
+    "acceptance": [
+      "Clean install verified",
+      "benchmarks reproducible",
+      "release checklist complete"
+    ]
+  }
+]
